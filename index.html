@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Hisu Hero!</title>
+    <meta name="description" content="Hisu Hero! — a funny Bangladeshi cartoon aim game. 150 levels, BD outdoor worlds (nodir par, bon jongol, gramer wall), random surprise backgrounds. Play as Mursalin or Rifat. Made by Mr. Stranger." />
+    <meta property="og:title" content="Hisu Hero!" />
+    <meta property="og:description" content="Drag, aim, release! 150 levels of funny Bangladeshi aim chaos — rasta, nodir par, bon jongol, gramer wall. Made by Mr. Stranger." />
+    <meta property="og:type" content="website" />
+    <!-- Chunky game fonts (Baloo 2 display + Fredoka body + Noto Sans
+         Bengali for the Bangla signboards). Plain stylesheet link:
+         the preload-swap trick silently failed in some phone webviews,
+         leaving fallback fonts. main.ts waits for these faces with a
+         hard timeout before first text render, so loading never hangs. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Fredoka:wght@500;600;700&family=Noto+Sans+Bengali:wght@700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/style.css" />
+  </head>
+  <body>
+    <!--
+      Hisu Hero! — a professional 2D cartoon aim game.
+      Stack: TypeScript + Phaser 3, organised as a real multi-file project.
+      Source lives in assets/src/ (scenes / game logic / entities / ui),
+      bundled to assets/game.js. Phaser is vendored in assets/vendor/.
+      Hand-drawn anime heroes (part-based skeletal animation) and painted
+      layered 2D scenes. Level + physics logic is framework-light so it
+      can be ported to Java/libGDX for Android later.
+    -->
+    <main id="game-shell">
+      <h1 class="sr-only">Hisu Hero!</h1>
+      <p class="sr-only">
+        A funny 2.5D cartoon aim game. Drag to set the angle and power,
+        release to shoot the stream into the target. Level 2 is BD er Rasta, then Nodir Par, Bon Jongol, Gramer Wall and Bazar Goli, with random Bangladeshi outdoor surprise backgrounds after that. 150 levels, three chapters with star gates, two heroes:
+        Mursalin and Rifat. Made by Mr. Stranger.
+      </p>
+      <div id="rotate-prompt" aria-hidden="true">
+        <div class="rotate-phone"></div>
+        <p>Phone ta ghuriye landscape e khelo!<br /><span>Boro screen e aim aro moja hobe.</span></p>
+      </div>
+      <div id="game-container" aria-label="Hisu Hero game"></div>
+      <!-- Instant splash: visible before any JS parses; BootScene drives
+           the progress bar and hides this when the menu opens. -->
+      <div id="boot-splash" aria-hidden="true">
+        <div class="boot-title">HISU HERO!</div>
+        <div class="boot-sub">Loading… ektu opekkha koro</div>
+        <div class="boot-bar"><div id="boot-progress-fill"></div></div>
+        <div id="boot-progress-pct">0%</div>
+        <div id="boot-slow" hidden>Net slow mone hocche — game ta khule jabe, ektu dhoirjo dharo.</div>
+      </div>
+    </main>
+    <script>
+      // If the engine scripts themselves stall, say so instead of
+      // leaving a silent spinner. BootScene hides the splash on success.
+      setTimeout(function () {
+        var s = document.getElementById("boot-splash");
+        if (s && !s.classList.contains("boot-done")) {
+          var slow = document.getElementById("boot-slow");
+          if (slow) slow.hidden = false;
+        }
+      }, 12000);
+    </script>
+    <script src="assets/vendor/phaser.min.js"></script>
+    <script src="assets/game.js"></script>
+  </body>
+</html>
